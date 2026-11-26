@@ -40,7 +40,7 @@
     },
     "minimum-stability": "dev",
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.6",
         "psr/event-dispatcher": ">=1.0",
         "fig/event-dispatcher-util": ">=1.0"
     },
