@@ -4,6 +4,7 @@
  * Inane: Event
  * PSR-14 implementation: event dispatcher.
  * $Id$
+ *
  * $Date$
  * PHP version 8.5
  *
