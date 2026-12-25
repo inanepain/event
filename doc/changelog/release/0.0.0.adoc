@@ -4,11 +4,13 @@
 :revremark: -dev
 :version-label: Unconfirmed
 
-* refactor: moved `ListenerProvider`, `AggregateProvider`, `PrioritizedListenerProvider`, `RandomizedListenerProvider` and `ListenerProviderTrait` into `Provider` namespace.
-* new: `PrioritizedListenerProvider` - listener provider with priority ordering.
-* new: `RandomizedListenerProvider` - listener provider with randomized listener order.
+* refactor: moved `ListenerProvider` and `AggregateProvider` into the `Provider` namespace.
+* new: `PrioritisedListenerProvider` - listener provider with priority ordering.
+* new: `RandomisedListenerProvider` - listener provider with randomised listener order.
 * new: `ListenerProviderTrait` - shared trait for listener provider implementations.
+* new: `LimitedEvent` - stops propagation after a set number of listeners.
 * update: `Event` - added name property.
+* update: Requires PHP 8.6.
 * fix: `StoppableEvent` - corrected propagation stopping behaviour.
 * new: `Attribute\Listener` - declarative public listener-method registration, including repeatable event bindings and priority metadata.
 * docs: restructured readme includes; events, dispatcher and providers each in their own titled section.

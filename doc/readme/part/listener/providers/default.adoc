@@ -7,13 +7,16 @@ Basic listener provider. Listeners are registered per event class name and retur
 == Methods
 
 `addListener(string|object $event, callable $listener)` : `static`::
-Registers a listener for the given event class name or instance. Returns the provider for chaining.
+Registers a listener for the given event class name or instance. The same callable is only registered once per event. Returns the provider for chaining.
 
 `addAttributedListener(object $listener)` : `static`::
 Registers every public method annotated with `Inane\Event\Attribute\Listener` on the supplied listener object. Repeated attributes register a method for each declared event; priority metadata does not affect insertion order.
 
 `getListenersForEvent(object $event)` : `iterable`::
 Returns all listeners registered for the event's class, in insertion order.
+
+`clearListeners(string|object $event)` : `void`::
+Removes all listeners registered for the given event.
 
 // tag::tagExample[]
 == Default Provider

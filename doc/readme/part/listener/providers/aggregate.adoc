@@ -2,11 +2,11 @@
 
 `{ns-provider}\AggregateProvider`
 
-Combines multiple listener providers into one. Each sub-provider is queried in the order it was added; all listeners from the first provider are returned before any from the second, and so on. Per-provider internal ordering is preserved, but cross-provider ordering is not guaranteed.
+Combines multiple listener providers into one. Each sub-provider is queried in the order it was added; all listeners from the first provider are returned before any from the second, and so on. Per-provider internal ordering is preserved, but priorities are not compared across providers.
 
 == Methods
 
-`addProvider(ListenerProviderInterface $provider)` : `static`::
+`addProvider(ListenerProviderInterface $provider)` : `self`::
 Appends a provider to the aggregate. Returns the aggregate for chaining.
 
 `getListenersForEvent(object $event)` : `iterable`::
@@ -27,14 +27,14 @@ use Inane\Event\Provider\ListenerProvider;
 use Inane\Event\Provider\PrioritisedListenerProvider;
 
 $basic      = new ListenerProvider();
-$prioritized = new PrioritisedListenerProvider();
+$prioritised = new PrioritisedListenerProvider();
 
 $basic->addListener(Event::class, fn (Event $e) => print("Basic listener\n"));
-$prioritized->addListener(Event::class, fn (Event $e) => print("Priority listener\n"), priority: 5);
+$prioritised->addListener(Event::class, fn (Event $e) => print("Priority listener\n"), priority: 5);
 
 $aggregate = new AggregateProvider();
 $aggregate->addProvider($basic)
-          ->addProvider($prioritized);
+          ->addProvider($prioritised);
 
 $dispatcher = new EventDispatcher($aggregate);
 $dispatcher->dispatch(new Event());

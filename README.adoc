@@ -113,6 +113,9 @@ a fixed number of listeners. The listener limit defaults to `1`; a limit of
 `limit` : `int`::
 The readonly maximum number of listeners that may handle the event.
 
+`count` : `int`::
+The number of propagation checks made so far. Publicly readable only.
+
 == Methods
 
 `isPropagationStopped()` : `bool`::
@@ -171,13 +174,16 @@ Basic listener provider. Listeners are registered per event class name and retur
 == Methods
 
 `addListener(string|object $event, callable $listener)` : `static`::
-Registers a listener for the given event class name or instance. Returns the provider for chaining.
+Registers a listener for the given event class name or instance. The same callable is only registered once per event. Returns the provider for chaining.
 
 `addAttributedListener(object $listener)` : `static`::
 Registers every public method annotated with `Inane\Event\Attribute\Listener` on the supplied listener object. Repeated attributes register a method for each declared event; priority metadata does not affect insertion order.
 
 `getListenersForEvent(object $event)` : `iterable`::
 Returns all listeners registered for the event's class, in insertion order.
+
+`clearListeners(string|object $event)` : `void`::
+Removes all listeners registered for the given event.
 
 
 :leveloffset: 1
@@ -237,11 +243,11 @@ Returns all listeners for the event in a randomised order.
 
 `{ns-provider}\AggregateProvider`
 
-Combines multiple listener providers into one. Each sub-provider is queried in the order it was added; all listeners from the first provider are returned before any from the second, and so on. Per-provider internal ordering is preserved, but cross-provider ordering is not guaranteed.
+Combines multiple listener providers into one. Each sub-provider is queried in the order it was added; all listeners from the first provider are returned before any from the second, and so on. Per-provider internal ordering is preserved, but priorities are not compared across providers.
 
 == Methods
 
-`addProvider(ListenerProviderInterface $provider)` : `static`::
+`addProvider(ListenerProviderInterface $provider)` : `self`::
 Appends a provider to the aggregate. Returns the aggregate for chaining.
 
 `getListenersForEvent(object $event)` : `iterable`::
@@ -506,14 +512,14 @@ use Inane\Event\Provider\ListenerProvider;
 use Inane\Event\Provider\PrioritisedListenerProvider;
 
 $basic      = new ListenerProvider();
-$prioritized = new PrioritisedListenerProvider();
+$prioritised = new PrioritisedListenerProvider();
 
 $basic->addListener(Event::class, fn (Event $e) => print("Basic listener\n"));
-$prioritized->addListener(Event::class, fn (Event $e) => print("Priority listener\n"), priority: 5);
+$prioritised->addListener(Event::class, fn (Event $e) => print("Priority listener\n"), priority: 5);
 
 $aggregate = new AggregateProvider();
 $aggregate->addProvider($basic)
-          ->addProvider($prioritized);
+          ->addProvider($prioritised);
 
 $dispatcher = new EventDispatcher($aggregate);
 $dispatcher->dispatch(new Event());

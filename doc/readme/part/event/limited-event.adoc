@@ -13,6 +13,9 @@ a fixed number of listeners. The listener limit defaults to `1`; a limit of
 `limit` : `int`::
 The readonly maximum number of listeners that may handle the event.
 
+`count` : `int`::
+The number of propagation checks made so far. Publicly readable only.
+
 == Methods
 
 `isPropagationStopped()` : `bool`::
