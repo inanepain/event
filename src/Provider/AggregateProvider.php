@@ -29,7 +29,7 @@ use Psr\EventDispatcher\ListenerProviderInterface;
  * iterated in the order in which they were added.  That is, all listeners from the first provider
  * added will be returned to the caller, then all listeners from the second provider, and so on.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class AggregateProvider implements ListenerProviderInterface {
     /**

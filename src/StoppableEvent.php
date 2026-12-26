@@ -31,7 +31,7 @@ use Psr\EventDispatcher\StoppableEventInterface;
  * An event that a listener may stop, preventing the remaining listeners from
  * being called.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class StoppableEvent extends Event implements StoppableEventInterface {
     /**

@@ -28,7 +28,7 @@ namespace Inane\Event;
  *
  * Base event class. Extend this to create custom events.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class Event {
     /**

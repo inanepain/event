@@ -30,7 +30,7 @@ use function is_object;
  * Listener registry keyed on event name, shared by the listener providers.
  * Listeners are returned in the order they were added.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 trait ListenerProviderTrait {
     #region Provider

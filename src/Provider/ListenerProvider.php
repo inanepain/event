@@ -27,7 +27,7 @@ use Psr\EventDispatcher\ListenerProviderInterface;
  * The default listener provider: returns the listeners registered for an event
  * in the order they were added.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class ListenerProvider implements ListenerProviderInterface {
     use AttributedListenerProviderTrait;

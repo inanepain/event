@@ -34,7 +34,7 @@ use Psr\EventDispatcher\{
  * PSR-14 dispatcher: hands an event to each listener supplied by the provider,
  * honouring stoppable events.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class EventDispatcher implements EventDispatcherInterface {
     /**

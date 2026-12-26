@@ -33,7 +33,7 @@ use function shuffle;
  * A listener provider that returns listeners in a randomised order.
  * Useful for testing or when the listener execution order should not be relied upon.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class RandomisedListenerProvider extends ListenerProvider {
     /**

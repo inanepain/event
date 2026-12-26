@@ -29,7 +29,7 @@ namespace Inane\Event;
  * A stoppable event that halts propagation once it has been handed to a set
  * number of listeners.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class LimitedEvent extends StoppableEvent {
     /**

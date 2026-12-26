@@ -32,7 +32,7 @@ use const SORT_NUMERIC;
  * A listener provider that returns listeners ordered by priority (highest first).
  * Listeners with the same priority are returned in the order they were added.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class PrioritisedListenerProvider implements ListenerProviderInterface {
     use AttributedListenerProviderTrait;
